@@ -1,0 +1,9 @@
+.app-footer {
+  background: #0d6efd;
+  color: #e5e7eb;
+  border-radius: 10px 10px 0 0;
+  padding: 18px;
+}
+.app-footer h6 { color: #fff; }
+.app-footer a { color: #93c5fd; text-decoration: none; }
+.app-footer a:hover { text-decoration: underline; }

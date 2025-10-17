@@ -1,0 +1,11 @@
+.err-wrap {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+}
+.err-card {
+  max-width: 680px;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  border: none;
+}

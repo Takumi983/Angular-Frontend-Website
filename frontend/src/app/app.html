@@ -1,0 +1,12 @@
+<!-- Show Header only when not on login/register -->
+@if (showChrome()) {
+  <app-header></app-header>
+}
+
+<!-- Routed views render here -->
+<router-outlet></router-outlet>
+
+<!-- Show Footer only when not on login/register -->
+@if (showChrome()) {
+  <app-footer></app-footer>
+}

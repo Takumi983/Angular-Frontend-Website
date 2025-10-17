@@ -1,0 +1,235 @@
+<div class="card">
+  <div class="card-header">
+    <h4 class="mb-0">
+      <i class="fas fa-utensils me-2"></i>Create New Recipe
+    </h4>
+  </div>
+
+  <div class="card-body">
+    @if (errors().length) {
+      <div class="alert alert-danger">
+        <ul class="mb-0">
+          @for (e of errors(); track e) {
+            <li>{{ e }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    <form #f="ngForm" (ngSubmit)="submit(f)" novalidate>
+      <div class="row">
+        <div class="col-md-8">
+          <div class="mb-3">
+            <label for="title" class="form-label">
+              <strong>Title</strong> <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              name="title"
+              [(ngModel)]="form.title"
+              required
+              minlength="2"
+              #titleModel="ngModel"
+              placeholder="e.g., Classic Pancakes" />
+            @if (titleModel.invalid && titleModel.touched) {
+              <div class="text-danger small">Title is required</div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="createdDate" class="form-label">
+              <strong>Created Date</strong>
+            </label>
+            <input
+              type="date"
+              class="form-control"
+              id="createdDate"
+              name="createdDate"
+              [(ngModel)]="form.createdDate" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="mealType" class="form-label">
+              <strong>Meal Type</strong> <span class="text-danger">*</span>
+            </label>
+            <select
+              class="form-select"
+              id="mealType"
+              name="mealType"
+              required
+              [(ngModel)]="form.mealType"
+              #mealModel="ngModel">
+              <option value="">Select…</option>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snack">Snack</option>
+            </select>
+            @if (mealModel.invalid && mealModel.touched) {
+              <div class="text-danger small">Meal type is required</div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="cuisineType" class="form-label">
+              <strong>Cuisine Type</strong> <span class="text-danger">*</span>
+            </label>
+            <select
+              class="form-select"
+              id="cuisineType"
+              name="cuisineType"
+              required
+              [(ngModel)]="form.cuisineType"
+              #cuisineModel="ngModel">
+              <option value="">Select…</option>
+              <option value="American">American</option>
+              <option value="Italian">Italian</option>
+              <option value="Asian">Asian</option>
+              <option value="Mexican">Mexican</option>
+              <option value="French">French</option>
+              <option value="Indian">Indian</option>
+              <option value="Mediterranean">Mediterranean</option>
+              <option value="Other">Other</option>
+            </select>
+            @if (cuisineModel.invalid && cuisineModel.touched) {
+              <div class="text-danger small">Cuisine type is required</div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="difficulty" class="form-label">
+              <strong>Difficulty</strong> <span class="text-danger">*</span>
+            </label>
+            <select
+              class="form-select"
+              id="difficulty"
+              name="difficulty"
+              required
+              [(ngModel)]="form.difficulty"
+              #difficultyModel="ngModel">
+              <option value="">Select…</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+            @if (difficultyModel.invalid && difficultyModel.touched) {
+              <div class="text-danger small">Difficulty is required</div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="prepTime" class="form-label">
+              <strong>Prep Time (minutes)</strong> <span class="text-danger">*</span>
+            </label>
+            <input
+              type="number"
+              class="form-control"
+              id="prepTime"
+              name="prepTime"
+              min="1" max="480" step="1"
+              required
+              [(ngModel)]="form.prepTime"
+              #prepModel="ngModel" />
+            @if (prepModel.invalid && prepModel.touched) {
+              <div class="text-danger small">1–480 required</div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="servings" class="form-label">
+              <strong>Servings</strong> <span class="text-danger">*</span>
+            </label>
+            <input
+              type="number"
+              class="form-control"
+              id="servings"
+              name="servings"
+              min="1" max="20" step="1"
+              required
+              [(ngModel)]="form.servings"
+              #servModel="ngModel" />
+            @if (servModel.invalid && servModel.touched) {
+              <div class="text-danger small">1–20 required</div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="ingredients" class="form-label">
+          <strong>Ingredients</strong> <span class="text-danger">*</span>
+        </label>
+        <textarea
+          class="form-control"
+          id="ingredients"
+          name="ingredients"
+          rows="5"
+          required
+          [(ngModel)]="form.ingredients"
+          #ingModel="ngModel"
+          placeholder="- 200 g flour&#10;- 150 ml milk&#10;- 2 eggs"></textarea>
+        <div class="form-text">One per line or comma/semicolon separated.</div>
+        @if (ingModel.invalid && ingModel.touched) {
+          <div class="text-danger small">At least one ingredient is required</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="instructions" class="form-label">
+          <strong>Instructions</strong> <span class="text-danger">*</span>
+        </label>
+        <textarea
+          class="form-control"
+          id="instructions"
+          name="instructions"
+          rows="6"
+          required
+          [(ngModel)]="form.instructions"
+          #instModel="ngModel"
+          placeholder="1. Mix dry ingredients&#10;2. Add wet ingredients&#10;3. Cook on pan"></textarea>
+        <div class="form-text">One step per line (each ≥ 10 characters).</div>
+        @if (instModel.invalid && instModel.touched) {
+          <div class="text-danger small">At least one instruction is required</div>
+        }
+      </div>
+
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="!f.form.valid || submitting()">
+          <i class="fas fa-plus me-2"></i>
+          {{ submitting() ? 'Saving...' : 'Add Recipe' }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="resetForm()"
+          [disabled]="submitting()">
+          <i class="fas fa-undo me-2"></i>Reset
+        </button>
+        <a class="btn btn-outline-dark" routerLink="/recipes-00000001">
+          <i class="fas fa-list me-2"></i>Back to List
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

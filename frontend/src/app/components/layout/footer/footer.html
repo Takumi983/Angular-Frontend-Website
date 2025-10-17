@@ -1,0 +1,58 @@
+<footer class="app-footer mt-4">
+  <div class="container-fluid">
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <h6 class="mb-2">Recipe Management System</h6>
+        <div class="text-muted small">Student ID: 00000001</div>
+        <div class="text-muted small">
+          A comprehensive recipe and inventory management solution for modern kitchens.
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <h6 class="mb-2">Quick Links</h6>
+
+        <!-- Button toolbar -->
+        <div class="btn-toolbar gap-2" role="toolbar">
+          <!-- Dashboard button -->
+          <a class="btn btn-outline-light btn-sm" [routerLink]="paths.dashboard">Dashboard</a>
+
+          <!-- Recipes dropdown (chef only) -->
+          <div class="btn-group" role="group" *ngIf="isChef">
+            <button
+              type="button"
+              class="btn btn-outline-light btn-sm dropdown-toggle"
+              data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Recipes
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" [routerLink]="paths.recipes">View Recipes</a></li>
+              <li><a class="dropdown-item" [routerLink]="paths.recipesAdd">Add Recipe</a></li>
+            </ul>
+          </div>
+
+          <!-- Inventory dropdown (everyone) -->
+          <div class="btn-group" role="group">
+            <button
+              type="button"
+              class="btn btn-outline-light btn-sm dropdown-toggle"
+              data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Inventory
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" [routerLink]="paths.inventory">View Inventory</a></li>
+              <li><a class="dropdown-item" [routerLink]="paths.inventoryAdd">Add Item</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <h6 class="mb-2">Information</h6>
+        <div class="text-muted small">Angular Frontend Website</div>
+      </div>
+    </div>
+  </div>
+</footer>

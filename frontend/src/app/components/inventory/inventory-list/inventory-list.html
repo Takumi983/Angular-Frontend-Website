@@ -1,0 +1,196 @@
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <h4 class="mb-0">
+      <i class="fas fa-warehouse me-2"></i>Inventory
+      <span class="badge bg-secondary ms-2">{{ items.length }}</span>
+    </h4>
+    <div class="btn-group">
+      <button class="btn btn-primary" (click)="addNew()">
+        <i class="fas fa-plus me-2"></i>Add Item
+      </button>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <!-- === FILTER BAR === -->
+    <div class="row g-2 align-items-end mb-3">
+      <div class="col-md-4">
+        <label class="form-label small">Search</label>
+        <input class="form-control" type="text"
+               [(ngModel)]="filters.q" (ngModelChange)="onFiltersChanged()"
+               placeholder="Search id, ingredient, category, location..." />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small">Category</label>
+        <select class="form-select"
+                [(ngModel)]="filters.category" (ngModelChange)="onFiltersChanged()">
+          <option value="">All</option>
+          @for (c of categories; track c) { <option [value]="c">{{ c }}</option> }
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small">Location</label>
+        <select class="form-select"
+                [(ngModel)]="filters.location" (ngModelChange)="onFiltersChanged()">
+          <option value="">All</option>
+          @for (l of locations; track l) { <option [value]="l">{{ l }}</option> }
+        </select>
+      </div>
+
+      <div class="col-md-12">
+        <div class="d-flex flex-wrap gap-3 mt-2">
+          <div class="form-check">
+            <input id="fx-exp" class="form-check-input" type="checkbox"
+                   [(ngModel)]="filters.statusExpired" (ngModelChange)="onFiltersChanged()" />
+            <label for="fx-exp" class="form-check-label">Expired</label>
+          </div>
+          <div class="form-check">
+            <input id="fx-soon" class="form-check-input" type="checkbox"
+                   [(ngModel)]="filters.statusSoon" (ngModelChange)="onFiltersChanged()" />
+            <label for="fx-soon" class="form-check-label">Expiring ≤ 7 days</label>
+          </div>
+          <div class="form-check">
+            <input id="fx-low" class="form-check-input" type="checkbox"
+                   [(ngModel)]="filters.statusLow" (ngModelChange)="onFiltersChanged()" />
+            <label for="fx-low" class="form-check-label">Low stock</label>
+          </div>
+
+          <button class="btn btn-outline-secondary btn-sm ms-auto" (click)="clearFilters()">
+            Clear filters
+          </button>
+          <span class="small text-muted align-self-center">
+            Filtered: {{ view.length }} / Total: {{ items.length }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    @if (items.length === 0) {
+      <div class="alert alert-info text-center">
+        <i class="fas fa-info-circle fa-2x mb-3"></i>
+        <h5>No inventory items yet</h5>
+        <p class="mb-0">Start by adding your first item.</p>
+      </div>
+    } @else {
+
+      <!-- Status summary -->
+      <div class="status-strip mb-3">
+        <span class="badge bg-danger">Expired: {{ expiredCount }}</span>
+        <span class="badge bg-warning text-dark">Expiring ≤ 7 days: {{ expiringSoonCount }}</span>
+        <span class="badge bg-info text-dark">Low stock: {{ lowStockCount }}</span>
+        <span class="ms-auto fw-semibold">Total value: {{ money(totalValue) }}</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th (click)="sortBy('inventoryId')" class="sortable">
+                Inventory ID <span [class]="sortKey==='inventoryId' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th (click)="sortBy('ingredientName')" class="sortable">
+                Ingredient <span [class]="sortKey==='ingredientName' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th (click)="sortBy('category')" class="sortable">
+                Category <span [class]="sortKey==='category' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th (click)="sortBy('location')" class="sortable">
+                Location <span [class]="sortKey==='location' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th class="text-end sortable" (click)="sortBy('quantity')">
+                Qty <span [class]="sortKey==='quantity' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th (click)="sortBy('unit')" class="sortable">
+                Unit <span [class]="sortKey==='unit' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th class="text-end sortable" (click)="sortBy('cost')">
+                Cost <span [class]="sortKey==='cost' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th class="text-end sortable" (click)="sortBy('total')">
+                Total <span [class]="sortKey==='total' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th class="sortable" (click)="sortBy('purchaseDate')">
+                Purchased <span [class]="sortKey==='purchaseDate' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th class="sortable" (click)="sortBy('expirationDate')">
+                Expires <span [class]="sortKey==='expirationDate' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th class="sortable" (click)="sortBy('createdDate')">
+                Created <span [class]="sortKey==='createdDate' ? 'sort-'+sortDir : ''"></span>
+              </th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (it of view; track it.inventoryId) {
+              <tr [class]="getRowClass(it)">
+                <td class="text-primary fw-semibold">
+                  {{ it.inventoryId }}
+                  <span class="badge bg-dark ms-2">{{ it.userId || '-' }}</span>
+                </td>
+                <td class="fw-semibold">{{ it.ingredientName }}</td>
+                <td>{{ it.category || '-' }}</td>
+                <td>{{ it.location || '-' }}</td>
+                <td class="text-end">
+                  {{ it.quantity }}
+                  @if (isLowStock(it)) {
+                    <span class="badge bg-warning text-dark ms-2">Low</span>
+                  }
+                </td>
+                <td>{{ it.unit || '-' }}</td>
+                <td class="text-end">{{ money(it.cost) }}</td>
+                <td class="text-end">{{ money(it.quantity * (it.cost || 0)) }}</td>
+                <td>{{ it.purchaseDate | date:'yyyy-MM-dd' }}</td>
+                <td>
+                  {{ it.expirationDate | date:'yyyy-MM-dd' }}
+                  @if (isExpired(it)) {
+                    <span class="badge bg-danger ms-2">Expired</span>
+                  } @else if (isExpiringSoon(it)) {
+                    <span class="badge bg-warning text-dark ms-2">Soon ({{ daysToExpire(it) }}d)</span>
+                  }
+                </td>
+                <td>{{ it.createdDate | date:'yyyy-MM-dd' }}</td>
+                <td class="text-center">
+                  <div class="btn-group" role="group">
+                    <button class="btn btn-outline-primary btn-sm" (click)="onEdit(it.inventoryId)">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-danger btn-sm"
+                            (click)="remove(it.inventoryId, it.ingredientName, deleteTpl)">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
+
+<ng-template #deleteTpl let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title" id="inv-confirm-delete-title">Confirm Deletion</h5>
+    <button type="button" class="btn-close" aria-label="Close"
+            (click)="modal.dismiss('cancel')"></button>
+  </div>
+  <div class="modal-body">
+    Are you sure you want to delete this inventory item?
+    This action cannot be undone.
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger"
+            (click)="modal.close('delete')" [disabled]="deleting">
+      {{ deleting ? 'Deleting…' : 'Delete' }}
+    </button>
+    <button type="button" class="btn btn-secondary"
+            (click)="modal.dismiss('cancel')" [disabled]="deleting">
+      Cancel
+    </button>
+  </div>
+</ng-template>

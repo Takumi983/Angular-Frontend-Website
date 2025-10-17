@@ -1,0 +1,81 @@
+.card {
+  box-shadow: 0 2px 4px rgba(0,0,0,.1);
+  border: none;
+  border-radius: 8px;
+}
+
+.card-header--aqua {
+  background: linear-gradient(135deg, #14c2d3, #0ea5b6);
+  color: #fff;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+.card-header--aqua h4 { color: #fff; }
+
+/* Dashboard logo sizing */
+.dashboard-logo {
+  width: 110px;
+  max-width: 35%;
+  height: auto;
+  object-fit: contain;
+  opacity: .95;
+}
+
+/* Statistic tiles */
+.stat-card {
+  border-radius: 10px;
+  padding: 18px 20px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.08);
+}
+
+.stat--blue   { background: #0d6efd; }     
+.stat--green  { background: #198754; }     
+.stat--yellow { background: #f4b000; color:#222; } 
+
+.stat-title {
+  font-weight: 600;
+  opacity: .95;
+}
+
+.stat-value {
+  font-size: 2.2rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.footer-panel {
+  background: #0f1b2b;          
+  color: #e5eef7;
+  padding: 28px 22px;
+  border-radius: 8px;
+}
+
+.footer-links li + li { margin-top: 6px; }
+
+.footer-links a {
+  color: #cfe2ff;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-dim { color: #9fb2c7; }
+
+.btn {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.btn-info { color: #fff; }
+
+@media (max-width: 576px) {
+  .dashboard-logo { width: 80px; }
+  .stat-value { font-size: 1.8rem; }
+}

@@ -1,0 +1,70 @@
+<div class="container mt-4" style="max-width: 640px;">
+  <div class="card">
+    <div class="card-header bg-success text-white">
+      <h4 class="mb-0">User Login</h4>
+    </div>
+
+    <div class="card-body">
+      <form #loginForm="ngForm" (ngSubmit)="login()">
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            [(ngModel)]="form.email"
+            required
+            email
+            #emailCtrl="ngModel" />
+          @if (emailCtrl.invalid && emailCtrl.touched) {
+            <div class="text-danger small mt-1">
+              @if (emailCtrl.errors?.['required']) { Email is required }
+              @else if (emailCtrl.errors?.['email']) { Please enter a valid email }
+            </div>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            [(ngModel)]="form.password"
+            required
+            minlength="8"
+            pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}"
+            #pwCtrl="ngModel" />
+          @if (pwCtrl.invalid && pwCtrl.touched) {
+            <div class="text-danger small mt-1">
+              @if (pwCtrl.errors?.['required']) { Password is required }
+              @else if (pwCtrl.errors?.['minlength']) { Password must be at least 8 characters }
+              @else if (pwCtrl.errors?.['pattern']) {
+                Must include uppercase, lowercase, number and a special character
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Server-side error -->
+        @if (error) {
+          <div class="alert alert-danger py-2">{{ error }}</div>
+        }
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn btn-success w-100"
+          [disabled]="!loginForm.form.valid">
+          Login
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        <a routerLink="/users-00000001/register">Don't have an account? Register</a>
+      </div>
+    </div>
+  </div>
+</div>

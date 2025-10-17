@@ -1,0 +1,116 @@
+<div class="container my-4">
+
+  <!-- Top banner card: Title + Logout -->
+  <div class="card mb-3">
+    <div class="card-header card-header--aqua d-flex align-items-center justify-content-between">
+      <h4 class="mb-0">
+        <!-- Title -->
+        <i class="fas fa-home me-2"></i>Dashboard 
+      </h4>
+      <!-- Logout action on the right -->
+      <button class="btn btn-outline-light btn-sm" (click)="onLogout()">
+        <i class="fas fa-sign-out-alt me-1"></i>Logout
+      </button>
+    </div>
+
+    <div class="card-body">
+      <!-- Student info row: left = text, right = logo -->
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h6 class="mb-2">Student Information</h6>
+          <p class="mb-1"><strong>Name:</strong> Takumi Watanabe</p>
+          <p class="mb-0"><strong>Student ID:</strong> 00000001</p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+            <img src="/logo2.jpg" alt="LOGO" class="dashboard-logo" />
+        </div>
+      </div>
+
+      <!-- Personalized welcome panel -->
+      @if (ds.user()) {
+        <div class="alert alert-success mt-3 mb-0">
+          <div class="fw-bold">Welcome, {{ ds.user()!.fullname }}!</div>
+          <div>Role: {{ ds.user()!.role }}</div>
+          <div class="small">Email: {{ ds.user()!.email }}</div>
+        </div>
+      } @else {
+        <div class="alert alert-secondary mt-3 mb-0">
+          <div class="fw-bold">Welcome!</div>
+          <div class="small">User details are not available.</div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Real-time statistics -->
+  <div class="card mb-3">
+    <div class="card-body">
+      <h6 class="mb-3">Real-time Statistics</h6>
+
+      <!-- Three statistic tiles in a row -->
+      <div class="row g-3">
+        <!-- Total Users -->
+        <div class="col-md-4">
+          <div class="stat-card stat--blue">
+            <div class="stat-title">Total Users</div>
+            <div class="stat-value">{{ totalUsers() }}</div>
+          </div>
+        </div>
+
+        <!-- Total Recipes -->
+        <div class="col-md-4">
+          <div class="stat-card stat--green">
+            <div class="stat-title">Total Recipes</div>
+            <div class="stat-value">{{ totalRecipes() }}</div>
+          </div>
+        </div>
+
+        <!-- Inventory Items -->
+        <div class="col-md-4">
+          <div class="stat-card stat--yellow">
+            <div class="stat-title">Inventory Items</div>
+            <div class="stat-value">{{ totalInventory() }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h6 class="mb-3">Quick Actions</h6>
+      <div class="row g-3">
+
+        @if (ds.user()?.role === 'chef') {
+          <div class="col-md-3">
+            <button class="btn btn-primary w-100" (click)="goTo('/recipes-00000001')">
+              <i class="fas fa-list me-2"></i>View Recipes
+            </button>
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-success w-100" (click)="goTo('/recipes-00000001/add')">
+              <i class="fas fa-plus me-2"></i>Add Recipe
+            </button>
+          </div>
+        }
+
+        <div class="col-md-3">
+          <button class="btn btn-info w-100 text-white" (click)="goTo('/inventory-00000001')">
+            <i class="fas fa-boxes me-2"></i>View Inventory
+          </button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-warning w-100" (click)="goTo('/inventory-00000001/add')">
+            <i class="fas fa-plus-square me-2"></i>Add Inventory
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error banner if service reports a failure -->
+  @if (ds.error()) {
+    <div class="alert alert-danger mt-3">{{ ds.error() }}</div>
+  }
+</div>

@@ -1,0 +1,24 @@
+.app-navbar {
+  background: linear-gradient(135deg, #0d6efd, #1b5ef5);
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.app-navbar .navbar-brand { color: #fff; }
+.app-navbar .nav-link {
+  color: #e9eefb;
+  font-weight: 500;
+}
+.app-navbar .nav-link.active,
+.app-navbar .nav-link:hover { color: #fff; }
+.btn-user {
+  color: #0b2a3a;
+  background: #0dcaf0;
+  font-weight: 600;
+  border: none;
+}
+.btn-user:hover { filter: brightness(0.95); }
+.navbar-toggler {
+  border-color: rgba(255,255,255,.35);
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}

@@ -1,0 +1,260 @@
+<div class="card">
+  <div class="card-header">
+    <h4 class="mb-0">
+      <i class="fas fa-box me-2"></i>Create New Inventory Item
+    </h4>
+  </div>
+
+  <div class="card-body">
+    @if (errors().length) {
+      <div class="alert alert-danger">
+        <p class="mb-2"><strong>Please fix the following:</strong></p>
+        <ul class="mb-0">
+          @for (e of errors(); track e) {
+            <li>{{ e }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    <form #f="ngForm" (ngSubmit)="submit(f)" novalidate>
+      <div class="row">
+        <div class="col-md-8">
+          <div class="mb-3">
+            <label for="ingredientName" class="form-label">
+              <strong>Ingredient Name</strong> <span class="text-danger">*</span>
+            </label>
+            <input
+              id="ingredientName"
+              name="ingredientName"
+              type="text"
+              class="form-control"
+              [(ngModel)]="form.ingredientName"
+              required
+              minlength="2" maxlength="50"
+              pattern="[A-Za-z][A-Za-z -]{1,49}"
+              #nameModel="ngModel"
+              placeholder="e.g., Brown Sugar" />
+            @if (nameModel.invalid && nameModel.touched) {
+              <div class="text-danger small">
+                2–50 letters; spaces & hyphens allowed; no digits/specials.
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="createdDate" class="form-label">
+              <strong>Created Date</strong> <span class="text-danger">*</span>
+            </label>
+            <input
+              id="createdDate"
+              name="createdDate"
+              type="date"
+              class="form-control"
+              [(ngModel)]="form.createdDate"
+              required />
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="quantity" class="form-label">
+              <strong>Quantity</strong> <span class="text-danger">*</span>
+            </label>
+            <input
+              id="quantity"
+              name="quantity"
+              type="number"
+              class="form-control"
+              required
+              step="0.01"
+              min="0.01" max="9999"
+              [(ngModel)]="form.quantity"
+              #qtyModel="ngModel"
+              placeholder="e.g., 2.5" />
+            @if (qtyModel.invalid && qtyModel.touched) {
+              <div class="text-danger small">Must be &gt; 0 and ≤ 9999.</div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="unit" class="form-label">
+              <strong>Unit</strong> <span class="text-danger">*</span>
+            </label>
+            <select
+              id="unit"
+              name="unit"
+              class="form-select"
+              required
+              [(ngModel)]="form.unit"
+              #unitModel="ngModel">
+              <option value="">Select…</option>
+              @for (u of units; track u) {
+                <option [value]="u">{{ u }}</option>
+              }
+            </select>
+            @if (unitModel.invalid && unitModel.touched) {
+              <div class="text-danger small">Unit is required.</div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="category" class="form-label">
+              <strong>Category</strong> <span class="text-danger">*</span>
+            </label>
+            <select
+              id="category"
+              name="category"
+              class="form-select"
+              required
+              [(ngModel)]="form.category"
+              #catModel="ngModel">
+              <option value="">Select…</option>
+              @for (c of categories; track c) {
+                <option [value]="c">{{ c }}</option>
+              }
+            </select>
+            @if (catModel.invalid && catModel.touched) {
+              <div class="text-danger small">Category is required.</div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="purchaseDate" class="form-label">
+              <strong>Purchase Date</strong> <span class="text-danger">*</span>
+            </label>
+            <input
+              id="purchaseDate"
+              name="purchaseDate"
+              type="date"
+              class="form-control"
+              required
+              [(ngModel)]="form.purchaseDate"
+              #pModel="ngModel" />
+            @if (pModel.invalid && pModel.touched) {
+              <div class="text-danger small">Valid date required (not in the future).</div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="expirationDate" class="form-label">
+              <strong>Expiration Date</strong> <span class="text-danger">*</span>
+            </label>
+            <input
+              id="expirationDate"
+              name="expirationDate"
+              type="date"
+              class="form-control"
+              required
+              [(ngModel)]="form.expirationDate"
+              #eModel="ngModel" />
+            @if (eModel.invalid && eModel.touched) {
+              <div class="text-danger small">Valid date required (after purchase date).</div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="location" class="form-label">
+              <strong>Location</strong> <span class="text-danger">*</span>
+            </label>
+            <select
+              id="location"
+              name="location"
+              class="form-select"
+              required
+              [(ngModel)]="form.location"
+              #locModel="ngModel">
+              <option value="">Select…</option>
+              @for (l of locations; track l) {
+                <option [value]="l">{{ l }}</option>
+              }
+            </select>
+            @if (locModel.invalid && locModel.touched) {
+              <div class="text-danger small">Location is required.</div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="cost" class="form-label">
+              <strong>Cost (per unit)</strong> <span class="text-danger">*</span>
+            </label>
+            <input
+              id="cost"
+              name="cost"
+              type="number"
+              class="form-control"
+              required
+              step="0.01"
+              min="0.01" max="999.99"
+              [(ngModel)]="form.cost"
+              #costModel="ngModel"
+              placeholder="e.g., 3.50" />
+            @if (costModel.invalid && costModel.touched) {
+              <div class="text-danger small">Between $0.01 and $999.99; ≤ 2 decimals.</div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="lowStockThreshold" class="form-label">
+              <strong>Low Stock Threshold</strong> <span class="text-muted">(optional)</span>
+            </label>
+            <input
+              id="lowStockThreshold"
+              name="lowStockThreshold"
+              type="number"
+              class="form-control"
+              min="0" step="1"
+              [(ngModel)]="form.lowStockThreshold"
+              #thModel="ngModel"
+              placeholder="e.g., 3" />
+            @if (thModel.invalid && thModel.touched) {
+              <div class="text-danger small">Must be ≥ 0.</div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="!f.form.valid || submitting()">
+          <i class="fas fa-plus me-2"></i>
+          {{ submitting() ? 'Saving...' : 'Add Item' }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="resetForm()"
+          [disabled]="submitting()">
+          <i class="fas fa-undo me-2"></i>Reset
+        </button>
+        <a class="btn btn-outline-dark" routerLink="/inventory-00000001">
+          <i class="fas fa-list me-2"></i>Back to List
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

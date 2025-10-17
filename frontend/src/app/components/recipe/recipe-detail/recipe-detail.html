@@ -1,0 +1,117 @@
+<!-- Header / actions -->
+<div class="detail-header">
+  <div class="title-wrap">
+    <h2 class="title" *ngIf="recipe as r; else loading">
+      {{ r.title }}
+      <span class="muted">by {{ r.chef }}</span>
+    </h2>
+    <div *ngIf="recipe as r" class="small text-muted mt-1">
+      <span class="me-3"><strong>Recipe ID:</strong> {{ r.recipeId }}</span>
+      <span><strong>User ID:</strong> {{ r.userId }}</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-outline-secondary" [routerLink]="['/recipes-00000001']">
+      Back to List
+    </a>
+    <button type="button" class="btn btn-warning" (click)="edit()" *ngIf="canManageCurrent()">Edit</button>
+    <button type="button" class="btn btn-danger" (click)="remove(deleteTpl)" *ngIf="canManageCurrent()">Delete</button>
+  </div>
+</div>
+
+<!-- Loading / Not found -->
+<ng-template #loading>
+  <h2 class="title">Loading recipe…</h2>
+</ng-template>
+
+<div *ngIf="recipe as r; else notfound">
+  <!-- Meta cards -->
+  <div class="meta-grid">
+    <div class="meta-card">
+      <div class="label">Cuisine</div>
+      <div class="value">{{ r.cuisineType || '-' }}</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Meal Type</div>
+      <div class="value">{{ r.mealType || '-' }}</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Prep Time</div>
+      <div class="value">{{ r.prepTime }} mins</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Difficulty</div>
+      <div class="value"><span class="badge diff">{{ r.difficulty }}</span></div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Servings</div>
+      <div class="value">{{ r.servings }}</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Created</div>
+      <div class="value">{{ dateOnly(r.createdDate) || '-' }}</div>
+    </div>
+  </div>
+
+  <!-- Ingredients & Instructions -->
+  <div class="content-grid">
+    <div class="panel">
+      <h4 class="panel-title">
+        Ingredients
+        <span class="count">({{ count(r.ingredients) }} items)</span>
+      </h4>
+      <ul class="list">
+        <li *ngFor="let ing of r.ingredients">{{ ing }}</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h4 class="panel-title">
+        Instructions
+        <span class="count">({{ count(r.instructions) }} steps)</span>
+      </h4>
+      <ol class="list numbered">
+        <li *ngFor="let step of r.instructions">{{ step }}</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<ng-template #notfound>
+  <div class="empty">
+    <h3>Recipe not found</h3>
+    <p>The recipe you are looking for does not exist or you don't have access.</p>
+    <a class="btn btn-primary" [routerLink]="['/recipes-00000001']">Go to Recipes</a>
+  </div>
+</ng-template>
+
+<ng-template #deleteTpl let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title" id="confirm-delete-title">Confirm Deletion</h5>
+    <button type="button" class="btn-close"
+            aria-label="Close"
+            (click)="modal.dismiss('cancel')"></button>
+  </div>
+
+  <div class="modal-body">
+    Are you sure you want to delete
+    <strong>{{ recipe?.title }}</strong>? This action cannot be undone.
+  </div>
+
+  <div class="modal-footer">
+    <button type="button"
+            class="btn btn-danger"
+            (click)="modal.close('delete')"
+            [disabled]="deleting">
+      {{ deleting ? 'Deleting…' : 'Delete' }}
+    </button>
+    <button type="button"
+            class="btn btn-secondary"
+            (click)="modal.dismiss('cancel')"
+            [disabled]="deleting">
+      Cancel
+    </button>
+  </div>
+</ng-template>
+

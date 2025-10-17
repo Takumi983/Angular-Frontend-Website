@@ -1,0 +1,64 @@
+.card {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border: none;
+  border-radius: 10px;
+  border-left: 4px solid #0d6efd;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #0d6efd, #0a58ca);
+  color: #fff;
+  border-radius: 10px 10px 0 0 !important;
+}
+
+.card-header h4 { color: #fff; }
+
+.form-label {
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.form-control, .form-select {
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .25);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-success:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(40, 167, 69, .25);
+}
+.btn-success:disabled { opacity: .65; cursor: not-allowed; }
+
+.btn-secondary, .btn-outline-secondary {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.badge.text-bg-warning {
+  background: #ffc107 !important;
+  color: #212529 !important;
+}
+
+.form-control.ng-valid.ng-touched,
+.form-select.ng-valid.ng-touched {
+  border-color: #28a745;
+}
+.form-control.ng-invalid.ng-touched,
+.form-select.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+.form-text { font-size: .8rem; color: #6c757d; }

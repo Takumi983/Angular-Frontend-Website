@@ -1,0 +1,58 @@
+.card {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  border: none;
+  border-radius: 10px;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #0d6efd, #0a58ca);
+  color: #fff;
+  border-radius: 10px 10px 0 0 !important;
+}
+
+.card-header h4 { color: #fff; }
+
+.form-label {
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.form-control, .form-select {
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0d6efd, #0a58ca);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform .15s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); }
+
+.btn-secondary, .btn-outline-dark {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.text-danger { font-size: .875rem; }
+
+.form-text {
+  font-size: .8rem;
+  color: #6c757d;
+}
+
+/* simple valid/invalid hint  */
+.form-control.ng-valid, .form-select.ng-valid {
+  border-color: #28a745;
+}
+.form-control.ng-invalid.ng-touched, .form-select.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}

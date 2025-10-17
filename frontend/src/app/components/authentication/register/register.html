@@ -1,0 +1,133 @@
+<div class="container mt-4" style="max-width: 640px;">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">User Registration</h4>
+    </div>
+
+    <div class="card-body">
+      <form #registerForm="ngForm" (ngSubmit)="submit()">
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            [(ngModel)]="form.email"
+            required
+            email
+            #emailCtrl="ngModel" />
+          @if (emailCtrl.invalid && emailCtrl.touched) {
+            <div class="text-danger small mt-1">
+              @if (emailCtrl.errors?.['required']) { Email is required }
+              @else if (emailCtrl.errors?.['email']) { Please enter a valid email }
+            </div>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            [(ngModel)]="form.password"
+            required
+            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$"
+            #pwCtrl="ngModel" />
+          <small class="text-muted">Must be at least 8 characters with uppercase, lowercase, number, and special character</small>
+          @if (pwCtrl.invalid && pwCtrl.touched) {
+            <div class="text-danger small mt-1">
+              @if (pwCtrl.errors?.['required']) { Password is required }
+              @else if (pwCtrl.errors?.['pattern']) { Password does not meet complexity requirements }
+            </div>
+          }
+        </div>
+
+        <!-- Full Name -->
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="fullname"
+            [(ngModel)]="form.fullname"
+            required
+            minlength="2"
+            maxlength="100"
+            pattern="^[A-Za-z' -]{2,100}$"
+            #nameCtrl="ngModel" />
+          @if (nameCtrl.invalid && nameCtrl.touched) {
+            <div class="text-danger small mt-1">
+              @if (nameCtrl.errors?.['required']) { Full name is required }
+              @else if (nameCtrl.errors?.['minlength']) { Full name must be at least 2 characters }
+              @else if (nameCtrl.errors?.['maxlength']) { Full name must be at most 100 characters }
+              @else if (nameCtrl.errors?.['pattern']) { Only letters, spaces, hyphens, and apostrophes are allowed }
+            </div>
+          }
+        </div>
+
+        <!-- Role -->
+        <div class="mb-3">
+          <label class="form-label">Role</label>
+          <select
+            class="form-select"
+            name="role"
+            [(ngModel)]="form.role"
+            required
+            #roleCtrl="ngModel">
+            <option value="chef">Chef</option>
+            <option value="manager">Manager</option>
+            <option value="admin">Admin</option>
+          </select>
+          @if (roleCtrl.invalid && roleCtrl.touched) {
+            <div class="text-danger small mt-1">Role is required</div>
+          }
+        </div>
+
+        <!-- Phone -->
+        <div class="mb-3">
+          <label class="form-label">Phone</label>
+          <input
+            type="tel"
+            class="form-control"
+            name="phone"
+            [(ngModel)]="form.phone"
+            required
+            pattern="^\+61\s?4\d{2}\s?\d{3}\s?\d{3}$"
+            placeholder="+61 4xx xxx xxx"
+            #phoneCtrl="ngModel" />
+          <small class="text-muted">Australian phone number format</small>
+          @if (phoneCtrl.invalid && phoneCtrl.touched) {
+            <div class="text-danger small mt-1">
+              @if (phoneCtrl.errors?.['required']) { Phone is required }
+              @else if (phoneCtrl.errors?.['pattern']) { Invalid Australian mobile format }
+            </div>
+          }
+        </div>
+
+        <!-- Server-side errors -->
+        @if (errors.length) {
+          <div class="alert alert-danger py-2">
+            <ul class="mb-0 ps-3">
+              <li *ngFor="let err of errors">{{ err }}</li>
+            </ul>
+          </div>
+        }
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn btn-primary w-100"
+          [disabled]="!registerForm.form.valid">
+          Register
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        <a routerLink="/users-00000001/login">Already have an account? Login</a>
+      </div>
+    </div>
+  </div>
+</div>

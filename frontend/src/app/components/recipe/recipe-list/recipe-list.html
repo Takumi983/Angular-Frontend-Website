@@ -1,0 +1,88 @@
+<div class="toolbar">
+  <div class="brand">All Recipes</div>
+  <div class="nav">
+    <button class="btn add" (click)="addNew()">Add New Recipe</button>
+  </div>
+</div>
+
+@if (!recipes || recipes.length === 0) {
+  <div class="empty">
+    <h4>No recipes yet</h4>
+    <p>Add your first recipe using the button above.</p>
+  </div>
+} @else {
+  <div class="grid">
+    @for (r of recipes; track r.recipeId) {
+      <div class="card">
+        <div class="card-header">
+          <div class="title">{{ r.title }}</div>
+          <div class="byline">by {{ r.chef }}</div>
+
+          <div class="small text-muted mt-1">
+            <span class="me-3"><strong>ID:</strong> {{ r.recipeId }}</span>
+            <span class="me-3"><strong>User:</strong> {{ r.userId || '-' }}</span>
+            <span><strong>Created:</strong> {{ (r.createdDate || '').slice(0,10) || '-' }}</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="row">
+            <div><span class="k">Cuisine:</span> {{ r.cuisineType }}</div>
+            <div><span class="k">Meal Type:</span> {{ r.mealType }}</div>
+            <div><span class="k">Prep Time:</span> {{ r.prepTime }} mins</div>
+            <div><span class="k">Difficulty:</span> {{ r.difficulty }}</div>
+            <div><span class="k">Servings:</span> {{ r.servings }}</div>
+          </div>
+
+          <div class="row mt">
+            <div>
+              <span class="k">Ingredients:</span>
+              {{ countItems(r.ingredients) }} item{{ countItems(r.ingredients) !== 1 ? 's' : '' }}
+            </div>
+            <div>
+              <span class="k">Instructions:</span>
+              {{ countItems(r.instructions) }} step{{ countItems(r.instructions) !== 1 ? 's' : '' }}
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+            <button class="btn view" (click)="view(r.recipeId)">View</button>
+            <button class="btn edit" *ngIf="canManageRecipe(r)" (click)="edit(r.recipeId)">Edit</button>
+            <button class="btn delete" *ngIf="canManageRecipe(r)" (click)="remove(r.recipeId, r.title, deleteTpl)">Delete</button>
+        </div>
+
+      </div>
+    }
+  </div>
+}
+
+<ng-template #deleteTpl let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title" id="confirm-delete-title">Confirm Deletion</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('cancel')"></button>
+  </div>
+
+  <div class="modal-body">
+    Are you sure you want to delete this recipe? This action cannot be undone.
+  </div>
+
+  <div class="modal-footer">
+    <button type="button"
+            class="btn btn-danger"
+            (click)="modal.close('delete')"
+            [disabled]="deleting">
+      {{ deleting ? 'Deleting…' : 'Delete' }}
+    </button>
+    <button type="button"
+            class="btn btn-secondary"
+            (click)="modal.dismiss('cancel')"
+            [disabled]="deleting">
+      Cancel
+    </button>
+  </div>
+</ng-template>
+
+
+
+
